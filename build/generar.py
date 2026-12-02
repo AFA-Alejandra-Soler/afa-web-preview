@@ -34,6 +34,7 @@ del AFA en producció):
 Fecha: 2026-08-27. No borrar (política del proyecto: scripts amb data,
 mai s'esborren).
 """
+import hashlib
 import os
 import re
 import shutil
@@ -60,6 +61,18 @@ SITEMAP_ENTRIES = []
 # Nivells extra que cada arbre suma per a arribar a `assets/` (que NOMÉS
 # existix en l'arrel de `dist/`, mai dins de `dist/es/`) — vore rel_assets().
 ROOT_OFFSET = {"va": 0, "es": 1}
+
+# Marca de versió del CSS (02-12-2026): GitHub Pages servix style.css amb
+# max-age=600 i els navegadors es quedaven amb l'antic després d'un canvi
+# d'estils (la portada nova es veia sense els seus estils). `?v=<hash>`
+# canvia sols quan canvia el fitxer.
+def _css_ver():
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "css", "style.css"), "rb") as f:
+            return "?v=" + hashlib.sha1(f.read()).hexdigest()[:10]
+    except OSError:
+        return ""
+CSS_VER = _css_ver()
 
 
 # --------------------------------------------------------------------------
@@ -823,7 +836,7 @@ def render_page(*, lang, depth, page_path, active_href, title, meta_desc, body_h
     `noindex=True` força la meta robots encara que no siga build PREVIEW —
     l'usen les pàgines/seccions ocultes (stub "en preparació")."""
     ad = depth + ROOT_OFFSET[lang]  # profunditat per a arribar a assets/ (només a l'arrel de dist/)
-    css = rel(ad, "assets/css/style.css")
+    css = rel(ad, "assets/css/style.css") + CSS_VER
     logo = rel(ad, "assets/img/logo-afa.png")
     favicon = rel(ad, "assets/img/favicon.png")
     home = rel(depth, "index.html")
@@ -1088,13 +1101,15 @@ def pagina_home(lang, posts=None):
 
 <div class="wrap">
 {noticia_html}
+</div>
+
 <section class="portada-fons" style="background-image: url('{portada_href}');">
+  <div class="wrap">
   <div class="grid-accions">
 {cards_html}
   </div>
+  </div>
 </section>
-
-</div>
 """
     return render_page(
         lang=lang, depth=0, page_path="index.html", active_href="index.html",
@@ -1754,7 +1769,7 @@ def pagina_404():
     i mateix CSS que la resta del lloc, però amb totes les rutes absolutes
     (vore comentari de dalt). Contingut: H1 + línia explicativa en cada
     idioma + enllaç a la portada VA i a la portada ES. Meta robots noindex."""
-    css = "/assets/css/style.css"
+    css = "/assets/css/style.css" + CSS_VER
     logo = "/assets/img/logo-afa.png"
     favicon = "/assets/img/favicon.png"
     nav_html = build_nav_html_abs("va")
