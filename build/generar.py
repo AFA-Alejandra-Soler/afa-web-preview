@@ -1099,12 +1099,9 @@ def pagina_home(lang, posts=None):
   </div>
 </section>
 
-<div class="wrap">
-{noticia_html}
-</div>
-
 <section class="portada-fons" style="background-image: url('{portada_href}');">
   <div class="wrap">
+{noticia_html}
   <div class="grid-accions">
 {cards_html}
   </div>
