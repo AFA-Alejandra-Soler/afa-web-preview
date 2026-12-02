@@ -544,6 +544,9 @@ body { overflow-x: clip; }
 .post-card:hover { border-color: var(--morado); box-shadow: 0 2px 10px rgba(107,78,155,.12); }
 .post-card time { font-size: .8rem; color: var(--tinta-suave); font-family: var(--font-titulos); }
 .post-card h3 { margin: .2rem 0 0; color: var(--morado-oscuro); }
+.noticia-portada h2 { margin-bottom: .6rem; }
+.post-card-portada { display: flex; align-items: center; gap: 1rem; }
+.post-card-portada img { width: 110px; height: auto; flex-shrink: 0; border-radius: 6px; }
 .post-cos { margin: 1rem 0; }
 .separador { border: none; border-top: 1px solid var(--linea); margin: 1.4rem 0; }
 

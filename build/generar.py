@@ -111,6 +111,7 @@ T = {
         "home_card1_desc": "Totes les activitats, els seus dossiers i l'enllaç d'inscripció.",
         "home_card2_title": "Blog",
         "home_card2_desc": "Notícies i avisos de l'AFA per a les famílies.",
+        "home_ultima_noticia": "Última notícia",
         "home_card3_title": "Qui som",
         "home_card3_desc": "Una AFA multicultural al barri de Russafa.",
         "home_card4_title": "Contacte",
@@ -255,6 +256,7 @@ T = {
         "home_card1_desc": "Todas las actividades, sus dosieres y el enlace de inscripción.",
         "home_card2_title": "Blog",
         "home_card2_desc": "Noticias y avisos del AFA para las familias.",
+        "home_ultima_noticia": "Última noticia",
         "home_card3_title": "Quiénes somos",
         "home_card3_desc": "Un AFA multicultural en el barrio de Russafa.",
         "home_card4_title": "Contacto",
@@ -1022,8 +1024,31 @@ def portada_img_html(depth, imatge_path, alt, lang):
 # README.md "Per a la junta"). Contingut fix, igual que el clon original.
 # --------------------------------------------------------------------------
 
-def pagina_home(lang):
+def pagina_home(lang, posts=None):
     ad = ROOT_OFFSET[lang]
+
+    # Última notícia del blog (02-12-2026, petició de Laura: que l'avís de
+    # l'Escola de Nadal es veja a la portada). Automàtic: sempre la entrada
+    # més recent (posts ja ve ordenat per data desc.); res a mantindre des de
+    # l'editor. Tolerant a camps buits (imatge, data, data_label opcionals).
+    noticia_html = ""
+    if posts:
+        p = posts[0]
+        img = ""
+        if p.get("imatge"):
+            img = f'<img src="{local_asset_href(ad, p["imatge"])}" alt="" loading="lazy">'
+        noticia_html = f"""
+<section class="noticia-portada">
+  <h2>{t(lang, "home_ultima_noticia")}</h2>
+  <a class="post-card post-card-portada" href="blog/{p['_slug']}.html">
+    {img}
+    <div>
+      <time datetime="{p.get('data') or ''}">{txt(p, "data_label", lang) or ""}</time>
+      <h3>{txt(p, "titol", lang)}</h3>
+    </div>
+  </a>
+</section>
+"""
     portada_href = local_asset_href(ad, "https://ampaalejandrasoler.es/wp-content/uploads/2022/09/Portada_Web_22_23.png")
 
     # Tarjetes «accio»: s'omet la d'Extraescolars si la secció està oculta
@@ -1060,7 +1085,7 @@ def pagina_home(lang):
 </section>
 
 <div class="wrap">
-
+{noticia_html}
 <section>
   <img class="imatge-doc" src="{portada_href}" alt="{t(lang, "home_portada_alt")}" loading="lazy">
 </section>
@@ -1880,7 +1905,7 @@ def main():
     for lang in ("va", "es"):
         prefix = "" if lang == "va" else "es/"
 
-        write(f"{prefix}index.html", pagina_home(lang))
+        write(f"{prefix}index.html", pagina_home(lang, posts))
         for slug in ("qui-som", "fes-te-de-lafa", "contacte", "mes-que-verd", "estatuts", "conciliacio"):
             write(f"{prefix}{slug}.html", pagina_estatica(slug, lang))
         write(f"{prefix}junta.html", pagina_junta(lang))
