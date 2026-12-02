@@ -1052,10 +1052,10 @@ def pagina_home(lang, posts=None):
             img = f'<img src="{local_asset_href(ad, p["imatge"])}" alt="" loading="lazy">'
         noticia_html = f"""
 <section class="noticia-portada">
-  <h2>{t(lang, "home_ultima_noticia")}</h2>
   <a class="post-card post-card-portada" href="blog/{p['_slug']}.html">
     {img}
     <div>
+      <span class="noticia-etiqueta">{t(lang, "home_ultima_noticia")}</span>
       <time datetime="{p.get('data') or ''}">{txt(p, "data_label", lang) or ""}</time>
       <h3>{txt(p, "titol", lang)}</h3>
     </div>
