@@ -1049,6 +1049,8 @@ def pagina_home(lang, posts=None):
   </a>
 </section>
 """
+    # Il·lustració de portada (cares) com a FONS darrere de les targetes
+    # d'accions, davall de l'última notícia (Jorge, 02-12-2026). Decorativa.
     portada_href = local_asset_href(ad, "https://ampaalejandrasoler.es/wp-content/uploads/2022/09/Portada_Web_22_23.png")
 
     # Tarjetes «accio»: s'omet la d'Extraescolars si la secció està oculta
@@ -1086,11 +1088,7 @@ def pagina_home(lang, posts=None):
 
 <div class="wrap">
 {noticia_html}
-<section>
-  <img class="imatge-doc" src="{portada_href}" alt="{t(lang, "home_portada_alt")}" loading="lazy">
-</section>
-
-<section>
+<section class="portada-fons" style="background-image: url('{portada_href}');">
   <div class="grid-accions">
 {cards_html}
   </div>

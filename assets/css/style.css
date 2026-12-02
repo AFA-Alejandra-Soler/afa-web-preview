@@ -335,6 +335,17 @@ section + section { margin-top: 2rem; }
 .accio:hover { border-color: var(--morado); box-shadow: 0 2px 10px rgba(107,78,155,.12); }
 .accio h3 { margin: 0 0 .3rem; color: var(--morado-oscuro); }
 .accio p { margin: 0; font-size: .92rem; color: var(--tinta-suave); }
+.portada-fons {
+  margin: 1.5rem 0;
+  padding: clamp(2rem, 7vw, 5.5rem) clamp(1rem, 3vw, 2rem);
+  background-color: #fff;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+}
+.portada-fons .grid-accions { margin: 0; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.portada-fons .accio { background: rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.10); }
 
 /* ---------- Grid d'extraescolars ---------- */
 .grid-extraescolars {
